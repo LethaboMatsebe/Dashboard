@@ -51,6 +51,14 @@ public class UserDashboardBean implements Serializable {
         this.amount = amount;
     }
 
+    private double deposit;
+    public double getDeposit() {
+        return deposit;
+    }
+
+    public void setDeposit(double deposit) {
+        this.deposit = deposit;
+    }
     public String deposit() {
         balance += amount;
         transactions.add(new Transaction("Deposit", amount));
