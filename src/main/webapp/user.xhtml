@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>User Dashboard</title>
+
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+           /* Sidebar styling */
+        .sidebar {
+            width: 80px;
+            background: #2c3e50;
+            color: #fff;
+            height: 100vh;
+            padding: 20px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .sidebar .icon {
+            font-size: 28px;
+            margin: 20px 0;
+        }
+
+        form {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+
+        button, input[type="submit"] {
+            background: #3498db;
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            margin: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover, input[type="submit"]:hover {
+            background: #2980b9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #3498db;
+            color: #fff;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+    </style>
+
+
+</h:head>
+
+
+<h:body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <!-- Simple Home icon using Unicode -->
+        <div class="icon">&#8962;</div>
+    </div>
+
+
+    <h:outputText value="Balance: #{userDashboardBean.balance}" /><br/>
+
+    <h:form>
+        <h:outputLabel for="amount" value="Enter Amount:" />
+        <h:inputText id="amount" value="#{userDashboardBean.amount}" />
+
+
+        <h:commandButton value="Deposit" action="#{userDashboardBean.deposit}" />
+        <h:commandButton value="Withdraw" action="#{userDashboardBean.withdraw}" />
+    </h:form>
+
+
+    <h:dataTable value="#{userDashboardBean.transactions}" var="txn">
+        <h:column>
+            <f:facet name="header">Type</f:facet>
+            #{txn.type}
+        </h:column>
+        <h:column>
+            <f:facet name="header">Amount</f:facet>
+            #{txn.amount}
+        </h:column>
+        <h:column>
+            <f:facet name="header">Timestamp</f:facet>
+            #{txn.timestamp}
+        </h:column>
+    </h:dataTable>
+
+
+</h:body>
+</html>
+
+

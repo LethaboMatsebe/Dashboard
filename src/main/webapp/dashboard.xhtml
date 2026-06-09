@@ -1,0 +1,122 @@
+<!--<!DOCTYPE html>-->
+<!--<html xmlns="http://www.w3.org/1999/xhtml"-->
+<!--      xmlns:h="http://xmlns.jcp.org/jsf/html"-->
+<!--      xmlns:f="http://xmlns.jcp.org/jsf/core">-->
+
+<!--<h:head>-->
+<!--    <title>Legacy Dashboard</title>-->
+<!--</h:head>-->
+<!--<h:body>-->
+<!--    &lt;!&ndash; Wrap everything in a form so buttons submit &ndash;&gt;-->
+<!--    <h:form>-->
+<!--        <h:outputText value="#{dashboardBean.message}" />-->
+
+<!--        <h:dataTable value="#{dashboardBean.users}" var="user" border="1">-->
+<!--            <h:column>-->
+<!--                <f:facet name="header">Email</f:facet>-->
+<!--                <h:outputText value="#{user.email}" />-->
+<!--            </h:column>-->
+<!--            <h:column>-->
+<!--                <f:facet name="header">Role</f:facet>-->
+<!--                <h:outputText value="#{user.role}" />-->
+<!--            </h:column>-->
+<!--            <h:column>-->
+<!--                <f:facet name="header">Actions</f:facet>-->
+<!--                &lt;!&ndash; Edit navigates to editUser.xhtml &ndash;&gt;-->
+<!--                <h:commandButton value="Edit" action="#{dashboardBean.editUser(user)}" />-->
+<!--                &lt;!&ndash; Delete calls deleteUserById &ndash;&gt;-->
+<!--                <h:commandButton value="Delete" action="#{dashboardBean.deleteUserById(user.id)}" />-->
+<!--            </h:column>-->
+<!--        </h:dataTable>-->
+<!--    </h:form>-->
+<!--</h:body>-->
+<!--</html>-->
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>Legacy Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 20px;
+        }
+
+        h\\:outputText {
+            display: block;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        h\\:commandButton {
+            margin: 2px;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        h\\:commandButton[value="Edit"] {
+            background-color: #ffc107;
+            color: #fff;
+        }
+
+        h\\:commandButton[value="Delete"] {
+            background-color: #dc3545;
+            color: #fff;
+        }
+
+        h\\:commandButton:hover {
+            opacity: 0.85;
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <h:form>
+        <h:outputText value="#{dashboardBean.message}" />
+
+        <h:dataTable value="#{dashboardBean.users}" var="user" border="1">
+            <h:column>
+                <f:facet name="header">Email</f:facet>
+                <h:outputText value="#{user.email}" />
+            </h:column>
+            <h:column>
+                <f:facet name="header">Role</f:facet>
+                <h:outputText value="#{user.role}" />
+            </h:column>
+            <h:column>
+                <f:facet name="header">Actions</f:facet>
+                <h:commandButton value="Edit" action="#{dashboardBean.editUser(user)}" />
+                <h:commandButton value="Delete" action="#{dashboardBean.deleteUserById(user.id)}" />
+            </h:column>
+        </h:dataTable>
+    </h:form>
+</h:body>
+</html>
